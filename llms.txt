@@ -55,3 +55,10 @@ In 1993, Quantum Devices of Barneveld, WI developed a light-emitting diode for N
 - [Send a message](https://www.whiteleafled.net/#contact)
 
 The site does not publish a street address.
+
+## The Science Behind It
+
+Outside published research on red and blue light, shown as background and kept separate from White Leaf farm results. Each page has a slide viewer and a PDF download.
+
+- [Blue light: food processing plants](https://www.whiteleafled.net/#science-blue): published Listeria case studies from food plants, a dairy processor lab test, and a University of Georgia study funded by the Center for Produce Safety.
+- [Red light: NASA, medicine and dairy](https://www.whiteleafled.net/#science-red): NASA-funded LED research, cancer-care guidelines, FDA-cleared devices, and published dairy cattle studies.

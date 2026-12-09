@@ -2,10 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.whiteleafled.net/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.whiteleafled.net/privacy.html</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.whiteleafled.net/science/blue-light-food-plants-slides.pdf</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.whiteleafled.net/science/red-light-research-slides.pdf</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
