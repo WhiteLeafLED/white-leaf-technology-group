@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo-432.webp" imagesrcset="img/logo-216.webp 216w, img/logo-432.webp 432w" imagesizes="(max-width:520px) 105px, 216px">
 <link rel="preload" as="image" href="media/flyby.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=20261209a">
+<link rel="stylesheet" href="style.css?v=20261216a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -288,7 +288,12 @@
 
 <main>
 <section id="top" class="hero">
+<div class="hero-media">
 <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/flyby.webp" width="1280" height="720" aria-hidden="true"><source src="media/flyby.mp4?v=20261117m" type="video/mp4"><source src="media/flyby.webm?v=20261117m" type="video/webm"></video>
+<video class="hero-video hero-voice" playsinline preload="none" width="1280" height="720" aria-label="Flyover video with narration" hidden></video>
+
+</div>
+<button type="button" class="hero-sound" aria-pressed="false" hidden><svg class="ico-sound" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="ico-mute" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5l5 5m0-5l-5 5"/></svg><span class="hero-sound-label">Watch with sound</span></button>
 <div class="hero-shade"></div>
 <div class="wrap hero-in">
 <h1 class="lead">Led Light Therapy and Disinfection Technology Designed for the Dairy Industry</h1>
@@ -855,7 +860,7 @@
 </main>
 <footer><div class="wrap foot"><a href="#top" class="brand sm" aria-label="White Leaf Technology Group"><img class="logo" src="img/logo-432.webp" srcset="img/logo-216.webp 216w, img/logo-432.webp 432w" sizes="(max-width:520px) 105px, 216px" alt="White Leaf Technology Group logo" width="280" height="192" decoding="async" loading="lazy"></a><span class="muted">Videos are artistic renderings. · <a href="privacy.html">Privacy Policy</a></span></div></footer>
 <script src="nav.js?v=20261117m" defer></script>
-<script src="site.js?v=20261209a" defer></script>
+<script src="site.js?v=20261216a" defer></script>
 <script src="science.js?v=20261209a" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc44002e8fd24649bb0716f6893d6892"}'></script>
 </body></html>
