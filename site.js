@@ -198,6 +198,59 @@ if(!('IntersectionObserver' in window)||rm){
 try{
   if(hv && !hv.paused && !hv.ended) trackVideo({target:hv},'video_play',trackPlayed);
 }catch(_){}
+/* Hero "Watch with sound": the muted loop stays as it is. On click, the narrated copy
+   (media/flyby-voice.mp4, loaded only now) plays once from 0:00 with sound on top of it;
+   when it ends, or the button is pressed again, the silent loop comes back. */
+(()=>{
+const hero=document.querySelector('.hero');
+const loop=document.querySelector('.hero-video:not(.hero-voice)');
+const voice=document.querySelector('.hero-voice');
+const btn=document.querySelector('.hero-sound');
+if(!hero||!loop||!voice||!btn||rm) return;
+const label=btn.querySelector('.hero-sound-label');
+const SRC='media/flyby-voice.mp4?v=20261216a';
+let on=false, token=0;
+btn.hidden=false;
+const setBtn=(playing)=>{
+  btn.setAttribute('aria-pressed',playing?'true':'false');
+  label.textContent=playing?'Mute':'Watch with sound';
+};
+const stop=()=>{
+  if(!on) return;
+  on=false; token++;
+  try{voice.pause()}catch(_){}
+  voice.hidden=true;
+  try{voice.removeAttribute('src');voice.load()}catch(_){}
+  setBtn(false);
+  if(!document.body.classList.contains('panel-mode')){
+    try{loop.currentTime=0}catch(_){}
+    const p=loop.play(); if(p&&p.catch) p.catch(()=>{});
+  }
+};
+const start=()=>{
+  on=true; const my=++token;
+  if(!voice.getAttribute('src')) voice.setAttribute('src',SRC);
+  voice.hidden=false;
+  voice.muted=false;
+  try{voice.currentTime=0}catch(_){}
+  try{loop.pause()}catch(_){}
+  setBtn(true);
+  const p=voice.play();
+  if(p&&p.catch) p.catch(()=>{ if(my===token) stop(); });
+  /* whiteleaf-events only stores t = section / video_play / video_end, so button clicks are logged as video_play + hero-sound. */
+  trackSend('video_play','hero-sound');
+};
+btn.addEventListener('click',()=>{ if(on) stop(); else start(); });
+voice.addEventListener('ended',stop);
+voice.addEventListener('error',()=>{ if(on) stop(); });
+/* Leaving the home view (opening a panel) stops the narration. */
+addEventListener('hashchange',()=>{
+  if(on && document.body.classList.contains('panel-mode')) stop();
+  /* The narration pauses the silent loop; if it was stopped while a panel was open, restart the loop on return home. */
+  else if(!on && !document.body.classList.contains('panel-mode') && loop.paused){ const q=loop.play(); if(q&&q.catch) q.catch(()=>{}); }
+});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden && on) stop(); });
+})();
 })();
 
 /* White Leaf contact form */
@@ -285,3 +338,4 @@ try{
       });
   });
 })();
+
