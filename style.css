@@ -389,3 +389,12 @@ body.panel-mode .nav-panel.is-active .sci-viewer+.sci-points{margin-top:8px}
 }
 @media (max-width:520px){.hero-sound{top:calc(88px + 56.25vw - 54px)}}
 @media (prefers-reduced-motion:reduce){.hero-media{animation:none}.hero-sound{display:none!important}}
+
+/* YouTube links (footer + contact lists) */
+.yt-link{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.yt-ico{flex:0 0 auto;width:20px;height:20px;color:#ff3b4f}
+.foot .muted .yt-link .yt-play{fill:#000}
+.foot-links .sep{margin:0 2px}
+.yt-item .yt-link{border-bottom:0}
+.yt-item .yt-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:520px){.foot .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}}
