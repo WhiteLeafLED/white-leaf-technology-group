@@ -208,7 +208,7 @@ const voice=document.querySelector('.hero-voice');
 const btn=document.querySelector('.hero-sound');
 if(!hero||!loop||!voice||!btn||rm) return;
 const label=btn.querySelector('.hero-sound-label');
-const SRC='media/flyby-voice.mp4?v=20261216a';
+const SRC='media/flyby-voice.mp4?v=20261217a';
 let on=false, token=0;
 btn.hidden=false;
 const setBtn=(playing)=>{
